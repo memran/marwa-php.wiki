@@ -7,8 +7,6 @@ This tutorial walks you through setting up a **Dockerized development and produc
 - Nginx
 - MySQL
 - Redis
-- Kafka (optional)
-- Python (optional)
 
 ---
 
@@ -119,29 +117,6 @@ services:
     networks:
       - appnet
 
-  kafka:
-    image: bitnami/kafka:latest
-    environment:
-      KAFKA_CFG_ZOOKEEPER_CONNECT: zookeeper:2181
-    depends_on:
-      - zookeeper
-    networks:
-      - appnet
-
-  zookeeper:
-    image: bitnami/zookeeper:latest
-    networks:
-      - appnet
-
-  python:
-    image: python:3.10
-    volumes:
-      - ../:/code
-    working_dir: /code
-    entrypoint: tail -f /dev/null
-    networks:
-      - appnet
-
 volumes:
   db_data:
 
@@ -210,7 +185,7 @@ docker logs php  # check PHP logs
 
 - Fully isolated development & production environment
 - Auto-rebuild with hot-reloading PHP code
-- Support for MySQL, Redis, Kafka, Python
+- Support for MySQL and Redis
 - Extensible and scalable via Docker Compose
 
 Explore next: [Queue](Queue) | [TaskSchedule](TaskSchedule)
