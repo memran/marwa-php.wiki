@@ -21,7 +21,7 @@ If you find MarwaPHP helpful, consider:
 
 - ⭐ Star the GitHub repo
 - 💬 Share feedback and ideas
-- 💸 Support us on [Open Collective](https://opencollective.com/marwaphp)
+- 💸 Support us on [Open Collective](https://opencollective.com/marwa-php)
 
 ---
 
