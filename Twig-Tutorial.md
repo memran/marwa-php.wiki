@@ -172,4 +172,4 @@ Then use in `.twig`:
 - Secure, extendable, and fast
 - Supports inheritance, logic blocks, and includes
 
-Explore next: [Routing](Routing) | [Authentication](Authentication)
+Explore next: [Routing](Routing Overview) | [Authentication](Authentication)
