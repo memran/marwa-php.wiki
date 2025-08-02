@@ -51,7 +51,7 @@ If you find MarwaPHP helpful, please consider supporting it through:
 
 - ⭐ Starring the repo
 - 🗣 Sharing with others
-- 💸 Sponsoring via [OpenCollective](https://opencollective.com/marwaphp)
+- 💸 Sponsoring via [OpenCollective](https://opencollective.com/marwa-php)
 
 ---
 
