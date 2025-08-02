@@ -1,7 +1,7 @@
 
 # 🌐 Routing Overview – MarwaPHP
 
-Routing is one of the core features of MarwaPHP. It defines how your application responds to HTTP requests. MarwaPHP provides a simple, clean syntax for defining routes.
+Routing is a fundamental part of MarwaPHP. It defines how your application responds to HTTP requests and maps them to specific controllers or closures. MarwaPHP supports modern PHP callable syntax using `Class::method` format for better IDE support and cleaner code.
 
 ---
 
@@ -25,13 +25,15 @@ You can use `get`, `post`, `put`, `delete`, and `any` methods.
 
 ## 📦 Route with Controller
 
+MarwaPHP uses modern callable syntax for controller methods:
+
 ```php
-Route::get('/users', 'UserController@index');
-Route::post('/users', 'UserController@store');
-Route::get('/user/{id}', 'UserController@show');
+Route::get('/test', 'App\TestController::index');
+Route::post('/submit', 'App\FormController::submit');
+Route::get('/user/{id}', 'App\UserController::show');
 ```
 
-> MarwaPHP uses auto-resolving controllers from the `App\Controller` namespace.
+> You must use fully qualified class names (FQCN) like `App\TestController`.
 
 ---
 
@@ -39,7 +41,7 @@ Route::get('/user/{id}', 'UserController@show');
 
 ### Required Parameter:
 ```php
-Route::get('/post/{id}', 'PostController@show');
+Route::get('/post/{id}', 'App\PostController::show');
 ```
 
 ### Optional Parameter:
@@ -54,25 +56,23 @@ Route::get('/post/{id?}', function($id = null) {
 ## 🧱 Named Routes
 
 ```php
-Route::get('/dashboard', 'DashboardController@index')->name('dashboard');
+Route::get('/dashboard', 'App\DashboardController::index')->name('dashboard');
 ```
 
 In Twig:
 ```twig
-<a href="{{ route('dashboard') }}">Go to Dashboard</a>
+<a href="{{ route('dashboard') }}">Dashboard</a>
 ```
 
 ---
 
 ## 🧩 Middleware
 
-Add route-specific middleware:
+Add middleware directly on the route:
 
 ```php
-Route::get('/admin', 'AdminController@index')->middleware('auth');
+Route::get('/admin', 'App\AdminController::index')->middleware('auth');
 ```
-
-Define your middleware in `App\Middleware`.
 
 ---
 
@@ -80,8 +80,8 @@ Define your middleware in `App\Middleware`.
 
 ```php
 Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
-    Route::get('/dashboard', 'AdminController@dashboard');
-    Route::get('/users', 'AdminController@users');
+    Route::get('/dashboard', 'App\AdminController::dashboard');
+    Route::get('/users', 'App\AdminController::users');
 });
 ```
 
@@ -89,35 +89,33 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
 
 ## 📚 Resource Routes
 
-Automatically create CRUD routes for a controller:
-
 ```php
-Route::resource('products', 'ProductController');
+Route::resource('products', 'App\ProductController');
 ```
 
-Generates routes like:
-- `GET /products` → index
-- `GET /products/create` → create
-- `POST /products` → store
-- `GET /products/{id}` → show
-- `GET /products/{id}/edit` → edit
-- `PUT /products/{id}` → update
-- `DELETE /products/{id}` → destroy
+Creates:
+- GET `/products` → index
+- GET `/products/create` → create
+- POST `/products` → store
+- GET `/products/{id}` → show
+- GET `/products/{id}/edit` → edit
+- PUT `/products/{id}` → update
+- DELETE `/products/{id}` → destroy
 
 ---
 
 ## 🔄 Redirect Routes
 
 ```php
-Route::redirect('/old-url', '/new-url', 301);
+Route::redirect('/old', '/new', 301);
 ```
 
 ---
 
 ## ✅ Summary
 
-- All routes live in `routes/web.php`
-- Supports closures, controllers, middleware, grouping, naming
-- Clean and Laravel-inspired
+- All routes are declared in `routes/web.php`
+- MarwaPHP uses `Class::method` syntax (e.g., `'App\TestController::index'`)
+- Supports route grouping, middleware, parameters, naming, and resource routes
 
-For advanced route handling, check the [Controller Example](Controller-Example) page.
+See the [Controller Example](Controller-Example) for implementation details.
