@@ -48,7 +48,7 @@ DB_PASSWORD=secret
 Generate the application key:
 
 ```bash
-php cli key:generate
+php marwa key:generate
 ```
 
 ---
